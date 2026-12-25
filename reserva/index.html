@@ -57,7 +57,7 @@ footer{text-align:center;color:var(--muted);font-size:.85em;padding:30px 20px}
   <fieldset>
     <legend>📅 Fecha y lugar</legend>
     <div class="row">
-      <div><label for="fecha">Fecha de la fiesta</label><input type="date" id="fecha" name="fecha" required></div>
+      <div><label for="fecha">Fecha de la fiesta</label><input type="date" id="fecha" name="fecha" required min="2026-12-25"></div>
       <div><label for="hora">Hora de inicio</label><input type="time" id="hora" name="hora" step="300" required></div>
     </div>
     <label for="direccion">Dirección completa</label>
@@ -101,7 +101,7 @@ footer{text-align:center;color:var(--muted);font-size:.85em;padding:30px 20px}
   <h2>¡Reserva confirmada!</h2>
   <p id="summary"></p>
   <p>Gracias. Si necesitas cambiar algo, escríbenos:</p>
-  <a class="wa" href="https://wa.me/34647032234">WhatsApp</a>
+  <a class="wa" href="https://wa.me/34647032234?text=Hola%2C%20vengo%20desde%20la%20p%C3%A1gina%20de%20reserva%20y%20quiero%20informaci%C3%B3n%20sobre%20la%20animaci%C3%B3n%20en%20Madrid.">WhatsApp</a>
 </div>
 </main>
 <footer>© Personajes Boutique · Madrid</footer>
@@ -113,7 +113,7 @@ const f = document.getElementById('f'), err = document.getElementById('err'), bt
 const q = new URLSearchParams(location.search);
 ['fecha','hora','direccion','nombre','telefono','personaje','nino','edad','ninos'].forEach(k => { if (q.get(k)) f.elements[k].value = q.get(k); });
 if (q.get('paquete')) f.querySelectorAll('[name=paquete]').forEach(r => r.checked = r.value.toLowerCase() === q.get('paquete').toLowerCase().replace('magico','mágico'));
-document.getElementById('fecha').min = new Date().toISOString().slice(0,10);
+document.getElementById('fecha').min = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date());
 
 f.addEventListener('submit', async e => {
   e.preventDefault(); err.style.display = 'none';

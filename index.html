@@ -437,7 +437,8 @@ form .btn{grid-column:1/-1}
 .cookie button{flex:1;padding:.6rem;border-radius:999px;font-weight:800;border:0;cursor:pointer;font-family:inherit}
 .cookie .ok{background:var(--navy);color:#fff}.cookie .no{background:#FFF3E6;color:var(--navy)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media(max-width:600px){.cookie{right:90px;left:10px;bottom:10px}.fab{right:14px;bottom:14px;width:56px;height:56px}.hint{display:none}}
+@media(max-width:600px){.cookie{left:10px;right:10px;top:10px;top:max(10px,env(safe-area-inset-top));bottom:auto;max-width:none;padding:.85rem .95rem;font-size:.8rem;max-height:calc(100dvh - 20px);overflow:auto}.fab{right:14px;bottom:14px;width:56px;height:56px}.hint{display:none}}
+@media(min-width:601px){html.has-cookie .wv-back,html.has-cookie .wv-pager{bottom:calc(22px + var(--cookie-shift,0px))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 
 /* ================= MAGIC NIGHT THEME ================= */
@@ -716,20 +717,16 @@ body{background:
 .phone2 .book.closed .tmarks .mark{font-size:6.5px!important;height:34px;padding-top:5px}
 .phone2 .cover .ccontent{padding:0 .8em 0 1.4em!important}
 .phone2 .cframe{inset:12px 10px 12px 18px}
-/* Instagram gallery */
-.igbook{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5em}
-.igt{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;border:4px solid #fff;box-shadow:0 8px 18px -12px rgba(27,31,94,.5);
-  background:linear-gradient(135deg,#FEDA75,#FA7E1E 30%,#D62976 60%,#962FBF 85%,#4F5BD5);transition:transform .25s}
-.igt:nth-child(3n+2){background:linear-gradient(135deg,#FFD6E5,#C9A8FF)}.igt:nth-child(3n){background:linear-gradient(135deg,#CFE7FF,#B9A4FF)}
-.igt:hover{transform:scale(1.05) rotate(-2deg)}
-.igt svg{width:34%;height:34%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+/* Local photo gallery */
+.igbook{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45em}
+.igbook img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:12px;border:4px solid #fff;background:#fff;box-shadow:0 8px 18px -12px rgba(27,31,94,.5);transition:transform .25s}
+.igbook img:hover{transform:scale(1.04) rotate(-1deg)}
+.phone2 .igbook{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wv-body .igbook{grid-template-columns:repeat(3,minmax(0,1fr));gap:1em;margin:1.2em 0 0}
+.wv-body .igbook img{aspect-ratio:4/5;border-width:5px;border-radius:16px}
+@media(max-width:760px){.wv-body .igbook{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .btn-ig{background:linear-gradient(90deg,#F58529,#DD2A7B 55%,#8134AF);color:#fff;box-shadow:0 10px 22px -10px rgba(221,42,123,.7)}
 .btn-ig svg{width:1.3em;height:1.3em}
-.igweb{display:none}
-.wv-body .igbook{display:none}
-.wv-body .igweb{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2em;align-items:start}
-.igweb iframe{width:100%;min-height:560px;border:0;border-radius:16px;background:#fff;box-shadow:0 12px 30px -18px rgba(27,31,94,.5)}
-@media(max-width:760px){.wv-body .igweb{grid-template-columns:1fr}}
 
 /* ===== hardcover look (Figma: Обложка книги — новая) ===== */
 .cover::before{width:9.5%!important;min-width:26px;z-index:2;
@@ -1013,8 +1010,14 @@ form input[type=date]::-webkit-date-and-time-value{text-align:left}
     <p class="chap">Capítulo 5</p>
     <h2>¡Momentos mágicos!</h2>
     <p class="sub">Algunas de las fiestas que hemos llenado de risas.</p>
-    <div class="igbook"><a class="igt" href="https://www.instagram.com/p/De8dI8Hjh9r/" target="_blank" rel="noopener" data-t="p" data-c="De8dI8Hjh9r" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></a><a class="igt" href="https://www.instagram.com/p/DY52pivSzs0/" target="_blank" rel="noopener" data-t="p" data-c="DY52pivSzs0" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></a><a class="igt" href="https://www.instagram.com/p/DPjaQJjEYuo/" target="_blank" rel="noopener" data-t="p" data-c="DPjaQJjEYuo" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></a><a class="igt" href="https://www.instagram.com/reel/DPSJblDgOf9/" target="_blank" rel="noopener" data-t="reel" data-c="DPSJblDgOf9" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></a><a class="igt" href="https://www.instagram.com/p/DO2Bl_8DyOJ/" target="_blank" rel="noopener" data-t="p" data-c="DO2Bl_8DyOJ" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></a><a class="igt" href="https://www.instagram.com/p/DOBjaPWEVCT/" target="_blank" rel="noopener" data-t="p" data-c="DOBjaPWEVCT" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></a><a class="igt" href="https://www.instagram.com/reel/DOBjn6MkYDe/" target="_blank" rel="noopener" data-t="reel" data-c="DOBjn6MkYDe" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></a><a class="igt" href="https://www.instagram.com/p/DLlD8tvzlCr/" target="_blank" rel="noopener" data-t="p" data-c="DLlD8tvzlCr" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></a><a class="igt" href="https://www.instagram.com/p/DLk6Ampy_RQ/" target="_blank" rel="noopener" data-t="p" data-c="DLk6Ampy_RQ" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></a></div>
-    <div class="igweb" aria-live="polite"></div>
+    <div class="igbook" aria-label="Galería de fotos de fiestas infantiles en Madrid">
+      <img src="/img/gallery/animacion-infantil-madrid-fiesta-1.webp" alt="Animación infantil en Madrid: dos personajes de tamaño real con tres niñas en una fiesta al aire libre" width="461" height="1000" loading="lazy" decoding="async">
+      <img src="/img/gallery/animacion-infantil-madrid-cumpleanos-2.webp" alt="Cumpleaños infantil en Madrid: personaje de ratón de tamaño real abraza a un bebé" width="859" height="859" loading="lazy" decoding="async">
+      <img src="/img/gallery/primer-cumpleanos-madrid-personaje-3.webp" alt="Primer cumpleaños en Madrid: personaje de ratón con lazo rosa, bebé y tarta" width="1000" height="923" loading="lazy" decoding="async">
+      <img src="/img/gallery/personajes-infantiles-madrid-fiesta-4.webp" alt="Fiesta infantil en Madrid: familia con un personaje azul de tamaño real y globos" width="464" height="848" loading="lazy" decoding="async">
+      <img src="/img/gallery/animadores-infantiles-madrid-juegos-5.webp" alt="Animadores infantiles en Madrid: personaje rojo con un grupo de niños" width="464" height="848" loading="lazy" decoding="async">
+      <img src="/img/gallery/personajes-tamano-real-madrid-6.webp" alt="Personajes de tamaño real en Madrid: pato y ratona con una niña en una fiesta al aire libre" width="368" height="816" loading="lazy" decoding="async">
+    </div>
     <p class="center" style="margin-top:1.2em"><a class="btn btn-ig" href="https://www.instagram.com/personajes_boutique/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg><span>@personajes_boutique</span></a></p>
   </div>
 </section>
@@ -1046,7 +1049,7 @@ form input[type=date]::-webkit-date-and-time-value{text-align:left}
     <form id="form" novalidate>
       <label>Nombre<input name="nombre" required autocomplete="name"></label>
       <label>Teléfono<input name="tel" type="tel" required autocomplete="tel"></label>
-      <label>Fecha<input name="fecha" type="date" required></label>
+      <label>Fecha<input name="fecha" type="date" required min="2026-12-25"></label>
       <label>Zona<input name="zona" placeholder="Ej.: Pozuelo"></label>
       <label class="full">Pack o personaje<input name="msg" placeholder="¿Qué personaje le encanta a tu hijo?"></label>
       <label class="legal"><input type="checkbox" required> Acepto la <a href="/politica-privacidad">política de privacidad</a>.</label>
@@ -1075,9 +1078,10 @@ form input[type=date]::-webkit-date-and-time-value{text-align:left}
 <script>
 {
 // ===== WhatsApp =====
-const WA_NUMBER='34647032234', WA_DEFAULT='Hola, quiero información sobre animación infantil para una fiesta.';
+const WA_NUMBER='34647032234', WA_DEFAULT='Hola, vengo desde la página principal y quiero información sobre animación infantil en Madrid.';
 const waLink=m=>'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(m||WA_DEFAULT);
 document.querySelectorAll('.js-wa').forEach(a=>{a.href=waLink(a.dataset.msg);a.addEventListener('click',e=>{e.stopPropagation();pmConvert('whatsapp');});});
+const madridDate=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date());const fechaField=document.querySelector('input[name="fecha"]');if(fechaField)fechaField.min=madridDate;
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
   if(!f.checkValidity()){f.reportValidity();return;}
   const d=Object.fromEntries(new FormData(f));
@@ -1085,10 +1089,15 @@ document.getElementById('form').addEventListener('submit',e=>{e.preventDefault()
   window.open(waLink(`Hola, quiero un presupuesto:\n• Nombre: ${d.nombre}\n• Teléfono: ${d.tel}\n• Fecha: ${d.fecha}\n• Zona: ${d.zona||'-'}\n• Detalles: ${d.msg||'-'}`),'_blank');});
 
 // ===== Cookies =====
+const cookieEl=document.getElementById('cookie');
+function syncCookieSpace(){const shown=cookieEl.classList.contains('show');document.documentElement.classList.toggle('has-cookie',shown);
+  if(shown)document.documentElement.style.setProperty('--cookie-shift',(cookieEl.offsetHeight+18)+'px');else document.documentElement.style.removeProperty('--cookie-shift');}
 window.pmConsent=ok=>{try{localStorage.setItem('pm_consent',ok?'granted':'denied');}catch(e){}
   if(ok)gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
-  document.getElementById('cookie').classList.remove('show');};
-try{if(!localStorage.getItem('pm_consent'))document.getElementById('cookie').classList.add('show');}catch(e){document.getElementById('cookie').classList.add('show');}
+  cookieEl.classList.remove('show');syncCookieSpace();};
+try{if(!localStorage.getItem('pm_consent'))cookieEl.classList.add('show');}catch(e){cookieEl.classList.add('show');}
+syncCookieSpace();
+addEventListener('resize',syncCookieSpace);
 
 // Language popup
 {const lf=document.getElementById('lfab');if(lf){const lb=lf.querySelector('button');
@@ -1373,9 +1382,6 @@ function openWeb(id){
   const f=wv.animate([{opacity:0},{opacity:0,offset:.55},{opacity:1}],{duration:D,fill:'forwards'});
   if(window.magicSmoke)magicSmoke(W/2,H/2,4);
   z.onfinish=()=>{wvBody.append(inner);wv.scrollTop=0;
-    if(id==='galeria'){const w=inner.querySelector('.igweb');if(w&&!w.dataset.done){w.dataset.done='1';
-      inner.querySelectorAll('.igt').forEach(a=>{const f=document.createElement('iframe');f.loading='lazy';f.title='Instagram';f.setAttribute('allowtransparency','true');f.setAttribute('scrolling','no');
-        f.src='https://www.instagram.com/'+a.dataset.t+'/'+a.dataset.c+'/embed/';w.append(f);});}}
     wvNav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===id||(id==='nosotros'&&b.dataset.go==='servicios')||(id==='como'&&b.dataset.go==='packs')?'true':'false'));
     const i=ORDER.indexOf(id);wv.querySelector('.wv-prev').style.visibility=i>0?'visible':'hidden';wv.querySelector('.wv-next').style.visibility=i<ORDER.length-1?'visible':'hidden';
     [...inner.children].forEach((c,n)=>c.animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:RM?10:600,delay:RM?0:n*70,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
@@ -1433,7 +1439,7 @@ let rt;const rb=()=>{clearTimeout(rt);rt=setTimeout(build,120);};addEventListene
   const setP=(a,p)=>a.forEach(x=>{x.currentTime=Math.max(0,Math.min(1,p))*DUR;});
   function target(e){
     if(RMd||busyWeb||web||mode==='')return null;
-    if(e.target.closest('a,button,input,textarea,select,iframe,label,.mark,.corner,.igweb'))return null;
+    if(e.target.closest('a,button,input,textarea,select,label,.mark,.corner'))return null;
     const r=book.getBoundingClientRect(),single=mode==='single',spine=single?r.left:r.left+r.width/2;
     const right=single?e.clientX>r.left+r.width*.45:e.clientX>=spine;
     if(right){const i=k;if(i>=leaves.length-(single?1:0)||i<0)return null;if(k===0&&mode==='double')return null;return {i,toF:true,r};}
